@@ -160,7 +160,7 @@
     submitScore(score) {
       if (PLATFORM === "yandex" && ysdk && typeof ysdk.getLeaderboards === "function") {
         ysdk.getLeaderboards()
-          .then((lb) => lb.setLeaderboardScore("best_score", Math.floor(score)))
+          .then((lb) => lb.setLeaderboardScore("bestscore", Math.floor(score)))
           .catch(() => {});
       }
     },

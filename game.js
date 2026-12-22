@@ -1106,7 +1106,11 @@
 
   // ===== Drawing =====
   function roundRect(x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
+    if (w <= 0 || h <= 0) {
+      ctx.beginPath();
+      return;
+    }
+    const rr = Math.max(0, Math.min(r || 0, w / 2, h / 2));
     ctx.beginPath();
     ctx.moveTo(x + rr, y);
     ctx.arcTo(x + w, y, x + w, y + h, rr);
@@ -1144,13 +1148,15 @@
   }
 
   function drawPrismBlock(x, y, size, colorIdx, alpha, isGem, glowBoost) {
+    if (size <= 3) return;
     const theme = getTheme();
     const pal = theme.blocks[colorIdx] || theme.blocks[0];
-    const pad = Math.max(1.5, size * 0.055);
+    const pad = Math.min(size * 0.25, Math.max(1.5, size * 0.055));
     const bx = x + pad;
     const by = y + pad;
     const bs = size - pad * 2;
-    const rad = Math.max(4, bs * 0.2);
+    if (bs <= 2) return;
+    const rad = Math.min(bs / 2, Math.max(2, bs * 0.2));
 
     ctx.save();
     if (alpha !== undefined && alpha < 1) ctx.globalAlpha = alpha;
